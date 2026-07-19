@@ -1,0 +1,44 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import { getCollection } from "astro:content";
+import { Star } from "lucide-react";
+
+const books = await getCollection("reading-list");
+const statusOrder = { reading: 0, completed: 1, wishlist: 2 } as const;
+const sorted = books.sort((a, b) => statusOrder[a.data.status] - statusOrder[b.data.status]);
+
+const statusLabel: Record<string, string> = {
+  reading: "Currently reading",
+  completed: "Completed",
+  wishlist: "Wishlist",
+};
+---
+
+<BaseLayout title="Reading List" description="Books, articles, and papers — reading, completed, and wishlist.">
+  <Breadcrumbs items={[{ label: "Reading List" }]} />
+  <h1 class="text-3xl sm:text-4xl">Reading List</h1>
+
+  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      sorted.map((book) => (
+        <div class="card">
+          {book.data.cover && (
+            <img src={book.data.cover} alt={`Cover of ${book.data.title}`} loading="lazy" width="200" height="300" class="aspect-[2/3] w-full rounded-lg object-cover" />
+          )}
+          <p class="mt-3 text-xs font-medium text-[rgb(var(--color-accent))]">{statusLabel[book.data.status]}</p>
+          <h2 class="mt-1 font-semibold leading-snug">{book.data.title}</h2>
+          <p class="text-sm prose-muted">{book.data.author}</p>
+          {book.data.rating && (
+            <div class="mt-2 flex gap-0.5" aria-label={`Rated ${book.data.rating} out of 5`}>
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star size={14} className={i < book.data.rating! ? "fill-current text-[rgb(var(--color-accent))]" : "opacity-30"} />
+              ))}
+            </div>
+          )}
+          {book.data.review && <p class="mt-2 text-sm prose-muted">{book.data.review}</p>}
+        </div>
+      ))
+    }
+  </div>
+</BaseLayout>

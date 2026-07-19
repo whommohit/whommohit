@@ -1,0 +1,55 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import TechStackGrid, { type TechEntry } from "@components/islands/TechStackGrid";
+import { getCollection } from "astro:content";
+
+// DEMO DATA — years of experience per technology; replace with real values
+const yearsMap: Record<string, number> = {
+  TypeScript: 6,
+  "Node.js": 6,
+  Go: 4,
+  Python: 5,
+  React: 5,
+  Astro: 2,
+  PostgreSQL: 6,
+  Kubernetes: 4,
+  Terraform: 3,
+  Docker: 5,
+  Rust: 1,
+  SQLite: 4,
+  Redis: 4,
+  "Commander.js": 2,
+  "WebSockets": 3,
+  TimescaleDB: 2,
+  Grafana: 3,
+  IndexedDB: 2,
+  "Mapbox GL": 1,
+  "Monaco Editor": 1,
+  "Cloudflare Workers": 2,
+  WASM: 1,
+  SvelteKit: 1,
+  Helm: 3,
+  Prometheus: 3,
+  "ESLint API": 2,
+};
+
+const projects = await getCollection("projects");
+const techNames = Array.from(new Set(projects.flatMap((p) => p.data.techStack))).sort();
+
+const stack: TechEntry[] = techNames.map((name) => ({
+  name,
+  years: yearsMap[name] ?? 1,
+  projects: projects.filter((p) => p.data.techStack.includes(name)).map((p) => p.data.title),
+}));
+---
+
+<BaseLayout title="Tech Stack" description="An interactive breakdown of the technologies I use, and the projects they power.">
+  <Breadcrumbs items={[{ label: "Tech Stack" }]} />
+  <h1 class="text-3xl sm:text-4xl">Tech Stack</h1>
+  <p class="mt-2 max-w-xl prose-muted">Hover or focus a technology to see years of experience and which projects use it.</p>
+
+  <div class="mt-8">
+    <TechStackGrid stack={stack} client:load />
+  </div>
+</BaseLayout>

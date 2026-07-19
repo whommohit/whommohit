@@ -1,0 +1,19 @@
+name = "whommohit"
+compatibility_date = "2025-06-01"
+pages_build_output_dir = "dist"
+
+# KV namespace used by functions/api/visitor-count.ts for the privacy-friendly
+# visitor counter. Create with: wrangler kv:namespace create VISITOR_COUNTS
+# then paste the id below (or set it in the Cloudflare Pages dashboard).
+[[kv_namespaces]]
+binding = "VISITOR_COUNTS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Environment variables (set actual values as secrets in the Cloudflare
+# Pages dashboard — never commit real values here):
+#   TURNSTILE_SECRET_KEY
+#   CONTACT_EMAIL_API_KEY
+#   CONTACT_EMAIL_TO
+#   NEWSLETTER_API_KEY
+#   GITHUB_TOKEN
+#   PUBLIC_TURNSTILE_SITE_KEY

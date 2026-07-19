@@ -1,0 +1,43 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { siteConfig } from "@data/site.config";
+import { resumeData } from "@data/resume";
+---
+
+<BaseLayout
+  title="Resume (ATS-friendly)"
+  description="Plain-text friendly resume version for applicant tracking systems."
+  noindex={true}
+>
+  <div class="mx-auto max-w-2xl font-mono text-sm leading-relaxed">
+    <p>{siteConfig.name}</p>
+    <p>{siteConfig.role} — {siteConfig.location}</p>
+    <p>{siteConfig.email} | {siteConfig.socials.github} | {siteConfig.socials.linkedin}</p>
+
+    <p class="mt-6 font-bold">SUMMARY</p>
+    <p>{resumeData.summary}</p>
+
+    <p class="mt-6 font-bold">SKILLS</p>
+    {
+      Object.entries(resumeData.skills).map(([category, list]) => (
+        <p>{category}: {list.join(", ")}</p>
+      ))
+    }
+
+    <p class="mt-6 font-bold">EXPERIENCE</p>
+    {
+      resumeData.experience.map((job) => (
+        <div class="mt-3">
+          <p>{job.role}, {job.company} ({job.dates})</p>
+          {job.bullets.map((b) => <p>- {b}</p>)}
+        </div>
+      ))
+    }
+
+    <p class="mt-6 font-bold">EDUCATION</p>
+    {resumeData.education.map((ed) => <p>{ed.credential}, {ed.institution} ({ed.dates})</p>)}
+
+    <p class="mt-6 font-bold">CERTIFICATIONS</p>
+    {resumeData.certifications.map((c) => <p>- {c}</p>)}
+  </div>
+</BaseLayout>

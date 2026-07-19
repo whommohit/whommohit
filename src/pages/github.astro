@@ -1,0 +1,98 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import { getGithubRepos, getRecentCommits, getTopLanguages, getGithubStats } from "@lib/github";
+import { siteConfig } from "@data/site.config";
+import { GitCommit } from "lucide-react";
+
+const [repos, stats] = await Promise.all([getGithubRepos(), getGithubStats()]);
+const commits = getRecentCommits();
+const languages = getTopLanguages();
+const topRepos = [...repos].sort((a, b) => b.stars - a.stars).slice(0, 5);
+---
+
+<BaseLayout title="GitHub Dashboard" description="Latest repos, contribution graph, top languages, and recent activity.">
+  <Breadcrumbs items={[{ label: "GitHub Dashboard" }]} />
+  <h1 class="text-3xl sm:text-4xl">GitHub Dashboard</h1>
+
+  <div class="mt-8 grid gap-4 sm:grid-cols-3">
+    <div class="card text-center">
+      <p class="font-display text-3xl font-semibold text-[rgb(var(--color-accent))]">{stats.publicRepos}</p>
+      <p class="mt-1 text-xs prose-muted">Public repos</p>
+    </div>
+    <div class="card text-center">
+      <p class="font-display text-3xl font-semibold text-[rgb(var(--color-accent))]">{stats.followers}</p>
+      <p class="mt-1 text-xs prose-muted">Followers</p>
+    </div>
+    <div class="card text-center">
+      <p class="font-display text-3xl font-semibold text-[rgb(var(--color-accent))]">{stats.totalStars.toLocaleString()}</p>
+      <p class="mt-1 text-xs prose-muted">Total stars</p>
+    </div>
+  </div>
+
+  <section class="mt-10">
+    <h2 class="text-xl font-semibold">Contribution activity</h2>
+    <div class="mt-4 overflow-x-auto rounded-2xl border border-[rgb(var(--color-border))] p-4">
+      <img
+        src={`https://ghchart.rshah.org/c2733f/${siteConfig.github.username}`}
+        alt="GitHub contribution graph"
+        loading="lazy"
+        width="880"
+        height="120"
+        class="min-w-[720px]"
+      />
+    </div>
+  </section>
+
+  <div class="mt-10 grid gap-8 lg:grid-cols-2">
+    <section>
+      <h2 class="text-xl font-semibold">Top languages</h2>
+      <div class="mt-4 space-y-3">
+        {
+          languages.map((lang) => (
+            <div>
+              <div class="mb-1 flex justify-between text-sm">
+                <span>{lang.name}</span>
+                <span class="prose-muted">{lang.percentage}%</span>
+              </div>
+              <div class="h-2 w-full overflow-hidden rounded-full bg-[rgb(var(--color-border))]/50">
+                <div class="h-full rounded-full bg-[rgb(var(--color-accent))]" style={`width:${lang.percentage}%`} />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold">Recent commits</h2>
+      <ul class="mt-4 space-y-3">
+        {
+          commits.map((c) => (
+            <li class="flex items-start gap-3 text-sm">
+              <GitCommit size={16} className="mt-0.5 shrink-0 text-[rgb(var(--color-accent))]" />
+              <div>
+                <p><span class="font-medium">{c.repo}</span> — {c.message}</p>
+                <p class="text-xs prose-muted">{c.date}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+
+  <section class="mt-10">
+    <h2 class="text-xl font-semibold">Top repositories</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      {
+        topRepos.map((r) => (
+          <a href={r.url} target="_blank" rel="noopener noreferrer" class="card">
+            <p class="font-semibold">{r.name}</p>
+            <p class="text-sm prose-muted">{r.description}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

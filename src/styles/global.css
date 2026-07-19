@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: 247 246 244; /* ink-50 */
+  --color-bg-elevated: 255 255 255;
+  --color-text: 22 19 16; /* ink-900 */
+  --color-text-muted: 101 90 77; /* ink-500 */
+  --color-border: 211 205 196; /* ink-200 */
+  --color-accent: 194 115 63; /* accent-500 */
+  color-scheme: light;
+}
+
+.dark {
+  --color-bg: 12 10 8; /* ink-950 */
+  --color-bg-elevated: 22 19 16; /* ink-900 */
+  --color-text: 247 246 244; /* ink-50 */
+  --color-text-muted: 176 166 154; /* ink-300 */
+  --color-border: 58 50 43; /* ink-700 */
+  --color-accent: 223 156 101; /* accent-300 */
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-[rgb(var(--color-border))];
+  }
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-[rgb(var(--color-bg))] text-[rgb(var(--color-text))] font-body antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold tracking-tight;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-[rgb(var(--color-accent))];
+  }
+  ::selection {
+    background-color: rgb(var(--color-accent) / 0.25);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+  .prose-muted {
+    @apply text-[rgb(var(--color-text-muted))];
+  }
+  .card {
+    @apply rounded-2xl border border-[rgb(var(--color-border))] bg-[rgb(var(--color-bg-elevated))] p-6 shadow-sm;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-[rgb(var(--color-accent))] text-white hover:opacity-90;
+  }
+  .btn-secondary {
+    @apply btn border border-[rgb(var(--color-border))] hover:bg-[rgb(var(--color-border))]/30;
+  }
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[rgb(var(--color-accent))] focus:px-4 focus:py-2 focus:text-white;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}

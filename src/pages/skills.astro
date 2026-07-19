@@ -1,0 +1,82 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import SkillsChart from "@components/islands/SkillsChart";
+
+// DEMO DATA — replace with real content
+const technicalGroups: Record<string, { name: string; level: number }[]> = {
+  Languages: [
+    { name: "TypeScript", level: 92 },
+    { name: "Go", level: 85 },
+    { name: "Python", level: 80 },
+    { name: "Rust", level: 45 },
+  ],
+  Frameworks: [
+    { name: "React", level: 88 },
+    { name: "Astro", level: 82 },
+    { name: "Node.js", level: 90 },
+    { name: "Django", level: 65 },
+  ],
+  Databases: [
+    { name: "PostgreSQL", level: 87 },
+    { name: "Redis", level: 78 },
+    { name: "SQLite", level: 75 },
+  ],
+  Cloud: [
+    { name: "AWS", level: 82 },
+    { name: "GCP", level: 78 },
+    { name: "Cloudflare", level: 70 },
+  ],
+  DevOps: [
+    { name: "Kubernetes", level: 85 },
+    { name: "Terraform", level: 80 },
+    { name: "Docker", level: 90 },
+    { name: "GitHub Actions", level: 83 },
+  ],
+  Linux: [
+    { name: "Systemd & process management", level: 84 },
+    { name: "Shell scripting", level: 80 },
+  ],
+  Networking: [
+    { name: "TCP/IP fundamentals", level: 75 },
+    { name: "DNS & CDN configuration", level: 72 },
+  ],
+  AI: [
+    { name: "LLM application design", level: 76 },
+    { name: "Prompt engineering", level: 80 },
+  ],
+  Cybersecurity: [
+    { name: "Application security basics", level: 68 },
+    { name: "SSH/network hardening", level: 70 },
+  ],
+};
+
+const softSkills = ["Leadership", "Communication", "Teamwork", "Problem Solving"];
+---
+
+<BaseLayout title="Skills" description="A breakdown of technical and soft skills.">
+  <Breadcrumbs items={[{ label: "Skills" }]} />
+  <h1 class="text-3xl sm:text-4xl">Skills</h1>
+  <p class="mt-2 max-w-xl prose-muted">
+    A snapshot of core technical proficiencies, plus the soft skills that
+    shape how I work with a team.
+  </p>
+
+  <div class="mt-10 grid gap-8 md:grid-cols-2">
+    {
+      Object.entries(technicalGroups).map(([group, skills]) => (
+        <div class="card">
+          <h2 class="mb-4 text-lg font-semibold">{group}</h2>
+          <SkillsChart skills={skills} client:visible />
+        </div>
+      ))
+    }
+  </div>
+
+  <section class="mt-14">
+    <h2 class="text-2xl">Soft skills</h2>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {softSkills.map((s) => <li class="rounded-full bg-[rgb(var(--color-border))]/40 px-3 py-1.5 text-sm">{s}</li>)}
+    </ul>
+  </section>
+</BaseLayout>

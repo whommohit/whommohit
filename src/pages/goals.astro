@@ -1,0 +1,58 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import { CheckCircle2, Circle } from "lucide-react";
+
+// DEMO DATA — replace with real content
+const goals2026 = [
+  { label: "Ship ForgeCLI v2 with remote template registries", done: false },
+  { label: "Speak at one more conference", done: true },
+  { label: "Contribute a merged PR to Postgres core", done: false },
+  { label: "Mentor 3 engineers through a full year", done: true },
+  { label: "Run a half marathon", done: false },
+];
+
+const careerRoadmap = [
+  "Grow the platform team from 5 to 8 engineers",
+  "Take ownership of a cross-team reliability initiative",
+  "Publish a technical blog post at least once a quarter",
+];
+
+const bucketList = [
+  "Visit Ladakh",
+  "Build something with a Raspberry Pi cluster",
+  "Learn to sail",
+];
+---
+
+<BaseLayout title="Goals" description="2026 goals, career roadmap, learning roadmap, and bucket list.">
+  <Breadcrumbs items={[{ label: "Goals" }]} />
+  <h1 class="text-3xl sm:text-4xl">Goals</h1>
+
+  <section class="mt-10">
+    <h2 class="text-xl font-semibold">2026 goals</h2>
+    <ul class="mt-4 space-y-2">
+      {goals2026.map((g) => (
+        <li class="card flex items-center gap-3">
+          {g.done ? <CheckCircle2 size={18} className="text-emerald-500" /> : <Circle size={18} className="opacity-40" />}
+          <span class={g.done ? "line-through prose-muted" : ""}>{g.label}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-10 grid gap-6 sm:grid-cols-2">
+    <div class="card">
+      <h2 class="text-lg font-semibold">Career roadmap</h2>
+      <ul class="mt-3 space-y-2 text-sm prose-muted">
+        {careerRoadmap.map((c) => <li>• {c}</li>)}
+      </ul>
+    </div>
+    <div class="card">
+      <h2 class="text-lg font-semibold">Bucket list</h2>
+      <ul class="mt-3 space-y-2 text-sm prose-muted">
+        {bucketList.map((b) => <li>• {b}</li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

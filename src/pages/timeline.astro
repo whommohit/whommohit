@@ -1,0 +1,53 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import Timeline, { type TimelineEntry } from "@components/sections/Timeline.astro";
+import { getCollection } from "astro:content";
+
+const [experience, education, achievements, projects] = await Promise.all([
+  getCollection("experience"),
+  getCollection("education"),
+  getCollection("achievements"),
+  getCollection("projects"),
+]);
+
+const entries: TimelineEntry[] = [
+  ...experience.map((e) => ({
+    date: `${e.data.startDate.getFullYear()}`,
+    title: `${e.data.role} · ${e.data.company}`,
+    subtitle: e.data.location,
+    kind: "experience" as const,
+  })),
+  ...education.map((e) => ({
+    date: `${e.data.startDate.getFullYear()}`,
+    title: `${e.data.credential} · ${e.data.institution}`,
+    subtitle: e.data.field,
+    kind: "education" as const,
+  })),
+  ...achievements.map((a) => ({
+    date: `${a.data.date.getFullYear()}`,
+    title: a.data.title,
+    subtitle: a.data.kind,
+    description: a.data.description,
+    kind: "achievement" as const,
+  })),
+  ...projects
+    .filter((p) => p.data.featured)
+    .map((p) => ({
+      date: p.data.timeline ?? "—",
+      title: `Shipped: ${p.data.title}`,
+      subtitle: p.data.techStack.slice(0, 3).join(", "),
+      kind: "project" as const,
+    })),
+].sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<BaseLayout title="Timeline" description="A unified life timeline merging education, career, projects, and achievements.">
+  <Breadcrumbs items={[{ label: "Timeline" }]} />
+  <h1 class="text-3xl sm:text-4xl">Timeline</h1>
+  <p class="mt-2 max-w-xl prose-muted">Everything in one chronological view — education, roles, achievements, and shipped projects.</p>
+
+  <div class="mt-10">
+    <Timeline entries={entries} />
+  </div>
+</BaseLayout>

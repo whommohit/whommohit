@@ -1,0 +1,70 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import type { GetStaticPaths, Page } from "astro";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  );
+  return paginate(posts, { pageSize: 4 });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<CollectionEntry<"blog">>;
+}
+
+const { page } = Astro.props;
+
+const categories = [
+  "Tutorials",
+  "Opinions",
+  "Dev Logs",
+  "AI",
+  "Linux",
+  "Programming",
+  "Career",
+];
+---
+
+<BaseLayout title="Blog" description="Writing on infrastructure, developer tooling, AI, Linux, and career reflections.">
+  <Breadcrumbs items={[{ label: "Blog" }]} />
+  <h1 class="text-3xl sm:text-4xl">Blog</h1>
+  <p class="mt-2 max-w-xl prose-muted">Tutorials, dev logs, and opinions on building software.</p>
+
+  <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+    <a href="/blog" class="rounded-full bg-[rgb(var(--color-accent))] px-3 py-1 text-xs font-medium text-white">All</a>
+    {categories.map((c) => (
+      <a href={`/blog/category/${c.toLowerCase().replace(/\s+/g, "-")}`} class="rounded-full bg-[rgb(var(--color-border))]/40 px-3 py-1 text-xs font-medium hover:bg-[rgb(var(--color-border))]/60">
+        {c}
+      </a>
+    ))}
+  </div>
+
+  <div class="mt-8 grid gap-6 sm:grid-cols-2">
+    {
+      page.data.map((post) => (
+        <a href={`/blog/${post.slug}`} class="card flex flex-col gap-3 transition-transform hover:-translate-y-1">
+          {post.data.heroImage && (
+            <img src={post.data.heroImage} alt="" loading="lazy" width="600" height="315" class="aspect-video w-full rounded-xl object-cover" />
+          )}
+          <div>
+            <span class="text-xs font-medium text-[rgb(var(--color-accent))]">{post.data.category}</span>
+            <h2 class="mt-1 font-semibold">{post.data.title}</h2>
+            <p class="mt-1 text-sm prose-muted line-clamp-2">{post.data.description}</p>
+            <p class="mt-2 text-xs prose-muted">
+              {post.data.pubDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+            </p>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+
+  <nav aria-label="Pagination" class="mt-10 flex items-center justify-center gap-4">
+    {page.url.prev && <a href={page.url.prev} class="btn-secondary">← Newer</a>}
+    <span class="text-sm prose-muted">Page {page.currentPage} of {page.lastPage}</span>
+    {page.url.next && <a href={page.url.next} class="btn-secondary">Older →</a>}
+  </nav>
+</BaseLayout>

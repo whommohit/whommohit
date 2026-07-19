@@ -1,0 +1,39 @@
+---
+export interface TimelineEntry {
+  date: string;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  kind: "education" | "experience" | "achievement" | "project";
+}
+
+interface Props {
+  entries: TimelineEntry[];
+}
+
+const { entries } = Astro.props;
+
+const kindColor: Record<TimelineEntry["kind"], string> = {
+  education: "bg-sky-500",
+  experience: "bg-[rgb(var(--color-accent))]",
+  achievement: "bg-amber-500",
+  project: "bg-emerald-500",
+};
+---
+
+<ol class="relative border-l border-[rgb(var(--color-border))] pl-6">
+  {
+    entries.map((entry) => (
+      <li class="mb-8 last:mb-0">
+        <span
+          class:list={["absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full", kindColor[entry.kind]]}
+          aria-hidden="true"
+        />
+        <p class="text-xs font-medium uppercase tracking-wide prose-muted">{entry.date}</p>
+        <h3 class="mt-1 font-semibold">{entry.title}</h3>
+        {entry.subtitle && <p class="text-sm prose-muted">{entry.subtitle}</p>}
+        {entry.description && <p class="mt-1 text-sm">{entry.description}</p>}
+      </li>
+    ))
+  }
+</ol>

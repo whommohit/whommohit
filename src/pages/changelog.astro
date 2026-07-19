@@ -1,0 +1,28 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import { getCollection } from "astro:content";
+
+const changelog = (await getCollection("changelog")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="Changelog" description="Website update log and version history.">
+  <Breadcrumbs items={[{ label: "Changelog" }]} />
+  <h1 class="text-3xl sm:text-4xl">Changelog</h1>
+  <p class="mt-2 max-w-xl prose-muted">A running log of updates to this site.</p>
+
+  <ol class="mt-10 space-y-6 border-l border-[rgb(var(--color-border))] pl-6">
+    {
+      changelog.map((entry) => (
+        <li class="relative">
+          <span class="absolute -left-[29px] mt-1.5 h-2.5 w-2.5 rounded-full bg-[rgb(var(--color-accent))]" aria-hidden="true" />
+          <p class="text-xs prose-muted">{entry.data.date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</p>
+          <h2 class="mt-1 font-semibold">v{entry.data.version}</h2>
+          <p class="mt-1 text-sm">{entry.data.summary}</p>
+        </li>
+      ))
+    }
+  </ol>
+</BaseLayout>

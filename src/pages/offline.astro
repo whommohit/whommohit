@@ -1,0 +1,14 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="You're offline" description="Offline fallback page." noindex={true}>
+  <div class="flex min-h-[50vh] flex-col items-center justify-center text-center">
+    <h1 class="text-3xl">You're offline</h1>
+    <p class="mt-3 max-w-sm prose-muted">
+      It looks like you've lost your connection. Pages you've already
+      visited may still be available — check the navigation above.
+    </p>
+    <a href="/" class="btn-primary mt-6">Try the homepage</a>
+  </div>
+</BaseLayout>

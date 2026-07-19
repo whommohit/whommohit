@@ -1,0 +1,52 @@
+---
+import { siteConfig } from "@data/site.config";
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  items: Crumb[];
+}
+const { items } = Astro.props;
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+    ...items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 2,
+      name: item.label,
+      item: item.href ? new URL(item.href, siteConfig.url).toString() : undefined,
+    })),
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+<nav aria-label="Breadcrumb" class="mb-6 text-sm prose-muted">
+  <ol class="flex flex-wrap items-center gap-1">
+    <li><a href="/" class="hover:text-[rgb(var(--color-accent))]">Home</a></li>
+    {
+      items.map((item, i) => (
+        <>
+          <li aria-hidden="true">/</li>
+          <li>
+            {item.href && i !== items.length - 1 ? (
+              <a href={item.href} class="hover:text-[rgb(var(--color-accent))]">
+                {item.label}
+              </a>
+            ) : (
+              <span aria-current="page" class="text-[rgb(var(--color-text))]">
+                {item.label}
+              </span>
+            )}
+          </li>
+        </>
+      ))
+    }
+  </ol>
+</nav>

@@ -1,0 +1,23 @@
+{
+  "repos": [
+    { "name": "forgecli", "description": "Scaffolding CLI for TypeScript services", "stars": 1042, "forks": 87, "language": "TypeScript", "url": "https://github.com/whommohit/forgecli" },
+    { "name": "pulseboard", "description": "Real-time infra monitoring dashboard", "stars": 486, "forks": 41, "language": "Go", "url": "https://github.com/whommohit/pulseboard" },
+    { "name": "wayfarer", "description": "Offline-first travel planner PWA", "stars": 312, "forks": 22, "language": "TypeScript", "url": "https://github.com/whommohit/wayfarer" },
+    { "name": "quietqueue", "description": "Zero-dependency job queue for Node.js", "stars": 198, "forks": 14, "language": "TypeScript", "url": "https://github.com/whommohit/quietqueue" },
+    { "name": "kbctl", "description": "Kubernetes operator for metric-driven autoscaling", "stars": 156, "forks": 19, "language": "Go", "url": "https://github.com/whommohit/kbctl" },
+    { "name": "signalfeed", "description": "Privacy-respecting RSS reader", "stars": 89, "forks": 6, "language": "Rust", "url": "https://github.com/whommohit/signalfeed" }
+  ],
+  "recentCommits": [
+    { "repo": "forgecli", "message": "Add plugin resolution caching", "date": "2026-07-10" },
+    { "repo": "pulseboard", "message": "Fix broadcast buffer race condition", "date": "2026-07-06" },
+    { "repo": "kbctl", "message": "Support custom scale-down cooldown period", "date": "2026-06-29" },
+    { "repo": "wayfarer", "message": "Add offline map tile pruning", "date": "2026-06-21" }
+  ],
+  "topLanguages": [
+    { "name": "TypeScript", "percentage": 42 },
+    { "name": "Go", "percentage": 27 },
+    { "name": "Python", "percentage": 15 },
+    { "name": "Rust", "percentage": 10 },
+    { "name": "Other", "percentage": 6 }
+  ]
+}

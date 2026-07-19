@@ -1,0 +1,91 @@
+---
+import { siteConfig } from "@data/site.config";
+import ThemeToggle from "@components/islands/ThemeToggle";
+
+const path = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-[rgb(var(--color-border))] bg-[rgb(var(--color-bg))]/90 backdrop-blur">
+  <div class="container-page flex h-16 items-center justify-between">
+    <a href="/" class="font-display text-lg font-semibold">
+      {siteConfig.handle}
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-6 md:flex">
+      {
+        siteConfig.nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={path === item.href ? "page" : undefined}
+            class:list={[
+              "text-sm font-medium transition-colors hover:text-[rgb(var(--color-accent))]",
+              path === item.href
+                ? "text-[rgb(var(--color-accent))]"
+                : "prose-muted",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        id="command-palette-trigger"
+        aria-label="Open command palette (Cmd+K)"
+        class="hidden h-9 items-center gap-2 rounded-full border border-[rgb(var(--color-border))] px-3 text-xs prose-muted transition-colors hover:bg-[rgb(var(--color-border))]/30 sm:flex"
+      >
+        Search
+        <kbd class="rounded border border-[rgb(var(--color-border))] px-1.5 py-0.5 text-[10px]">⌘K</kbd>
+      </button>
+      <ThemeToggle client:load />
+      <button
+        type="button"
+        id="mobile-menu-trigger"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[rgb(var(--color-border))] md:hidden"
+      >
+        <span class="sr-only">Toggle navigation</span>
+        ☰
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    aria-label="Mobile"
+    class="hidden border-t border-[rgb(var(--color-border))] md:hidden"
+  >
+    <div class="container-page flex flex-col gap-1 py-3">
+      {
+        siteConfig.nav.map((item) => (
+          <a
+            href={item.href}
+            class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-[rgb(var(--color-border))]/30"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+</header>
+
+<script>
+  const trigger = document.getElementById("mobile-menu-trigger");
+  const menu = document.getElementById("mobile-menu");
+  trigger?.addEventListener("click", () => {
+    const isOpen = menu?.classList.toggle("hidden") === false;
+    trigger.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document
+    .getElementById("command-palette-trigger")
+    ?.addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("open-command-palette"));
+    });
+</script>

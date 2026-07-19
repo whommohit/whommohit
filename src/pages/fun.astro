@@ -1,0 +1,57 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+
+// DEMO DATA — replace with real content
+const quotes = [
+  { text: "Simplicity is prerequisite for reliability.", author: "Edsger Dijkstra" },
+  { text: "The competent programmer is fully aware of the strictly limited size of his own skull.", author: "Edsger Dijkstra" },
+];
+
+const music = ["Radiohead — In Rainbows", "Tycho — Dive", "Anoushka Shankar — Land of Gold"];
+const movies = ["Arrival", "The Social Network", "Paan Singh Tomar"];
+const games = ["Baldur's Gate 3", "Slay the Spire", "Outer Wilds"];
+const facts = [
+  "I've never had a cup of coffee — tea only.",
+  "I can solve a Rubik's cube in under a minute.",
+  "My first computer ran on a 486 processor.",
+];
+---
+
+<BaseLayout title="Fun" description="Quotes, music, movies, games, and random facts.">
+  <Breadcrumbs items={[{ label: "Fun" }]} />
+  <h1 class="text-3xl sm:text-4xl">Fun</h1>
+  <p class="mt-2 max-w-xl prose-muted">The lighter side of the site.</p>
+
+  <section class="mt-10">
+    <h2 class="text-xl font-semibold">Quotes I like</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      {quotes.map((q) => (
+        <blockquote class="card">
+          <p class="italic">"{q.text}"</p>
+          <footer class="mt-2 text-sm prose-muted">— {q.author}</footer>
+        </blockquote>
+      ))}
+    </div>
+  </section>
+
+  <div class="mt-10 grid gap-6 sm:grid-cols-3">
+    <div class="card">
+      <h2 class="font-semibold">Music</h2>
+      <ul class="mt-2 space-y-1 text-sm prose-muted">{music.map((m) => <li>{m}</li>)}</ul>
+    </div>
+    <div class="card">
+      <h2 class="font-semibold">Movies</h2>
+      <ul class="mt-2 space-y-1 text-sm prose-muted">{movies.map((m) => <li>{m}</li>)}</ul>
+    </div>
+    <div class="card">
+      <h2 class="font-semibold">Games</h2>
+      <ul class="mt-2 space-y-1 text-sm prose-muted">{games.map((g) => <li>{g}</li>)}</ul>
+    </div>
+  </div>
+
+  <section class="mt-10">
+    <h2 class="text-xl font-semibold">Random facts</h2>
+    <ul class="mt-4 space-y-2 text-sm prose-muted">{facts.map((f) => <li>• {f}</li>)}</ul>
+  </section>
+</BaseLayout>

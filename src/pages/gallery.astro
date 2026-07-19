@@ -1,0 +1,28 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import Lightbox, { type GalleryImage } from "@components/islands/Lightbox";
+
+// DEMO DATA — replace with real content
+const images: GalleryImage[] = [
+  { src: "https://picsum.photos/seed/gallery-1/600/800", alt: "Trail running in the Western Ghats", category: "travel" },
+  { src: "https://picsum.photos/seed/gallery-2/600/450", alt: "KubeCon India speaker badge", category: "events" },
+  { src: "https://picsum.photos/seed/gallery-3/600/900", alt: "Sunset over Jaipur old city", category: "travel" },
+  { src: "https://picsum.photos/seed/gallery-4/600/400", alt: "Team offsite whiteboard session", category: "events" },
+  { src: "https://picsum.photos/seed/gallery-5/600/750", alt: "Home lab rack setup", category: "screenshots" },
+  { src: "https://picsum.photos/seed/gallery-6/600/500", alt: "Coffee and laptop on a rainy day", category: "memories" },
+  { src: "https://picsum.photos/seed/gallery-7/600/850", alt: "Hackathon team photo", category: "events" },
+  { src: "https://picsum.photos/seed/gallery-8/600/600", alt: "Terminal dashboard screenshot", category: "screenshots" },
+  { src: "https://picsum.photos/seed/gallery-9/600/700", alt: "Backpacking trip in Himachal", category: "travel" },
+];
+---
+
+<BaseLayout title="Gallery" description="Photos from travel, events, screenshots, and memories.">
+  <Breadcrumbs items={[{ label: "Gallery" }]} />
+  <h1 class="text-3xl sm:text-4xl">Gallery</h1>
+  <p class="mt-2 max-w-xl prose-muted">Travel, events, and the odd screenshot worth keeping.</p>
+
+  <div class="mt-8">
+    <Lightbox images={images} client:load />
+  </div>
+</BaseLayout>

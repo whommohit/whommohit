@@ -1,0 +1,28 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+interface Props {
+  headings: Heading[];
+}
+const { headings } = Astro.props;
+const filtered = headings.filter((h) => h.depth <= 3);
+const baseDepth = filtered[0]?.depth ?? 0;
+---
+
+{filtered.length > 0 && (
+  <nav aria-label="Table of contents" class="card sticky top-24">
+    <p class="text-sm font-semibold">On this page</p>
+    <ul class="mt-3 space-y-1.5 text-sm">
+      {filtered.map((h) => (
+        <li style={`margin-left: ${(h.depth - baseDepth) * 0.75}rem`}>
+          <a href={`#${h.slug}`} class="prose-muted hover:text-[rgb(var(--color-accent))]">
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

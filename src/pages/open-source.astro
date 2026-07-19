@@ -1,0 +1,36 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import { getGithubRepos } from "@lib/github";
+import { Star, GitFork, ExternalLink } from "lucide-react";
+
+const repos = await getGithubRepos();
+---
+
+<BaseLayout title="Open Source" description="Repositories, stars, forks, and contributions, pulled live from GitHub.">
+  <Breadcrumbs items={[{ label: "Open Source" }]} />
+  <h1 class="text-3xl sm:text-4xl">Open Source</h1>
+  <p class="mt-2 max-w-xl prose-muted">
+    Public repositories, refreshed at build time. Falls back to a cached
+    snapshot if no GitHub token is configured.
+  </p>
+
+  <div class="mt-8 grid gap-6 sm:grid-cols-2">
+    {
+      repos.map((repo) => (
+        <a href={repo.url} target="_blank" rel="noopener noreferrer" class="card transition-transform hover:-translate-y-1">
+          <div class="flex items-center justify-between">
+            <h2 class="font-semibold">{repo.name}</h2>
+            <ExternalLink size={14} className="opacity-50" />
+          </div>
+          <p class="mt-1 text-sm prose-muted">{repo.description}</p>
+          <div class="mt-3 flex items-center gap-4 text-xs prose-muted">
+            <span class="flex items-center gap-1"><Star size={14} /> {repo.stars.toLocaleString()}</span>
+            <span class="flex items-center gap-1"><GitFork size={14} /> {repo.forks}</span>
+            <span>{repo.language}</span>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</BaseLayout>

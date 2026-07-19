@@ -1,0 +1,36 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import ProjectFilter from "@components/islands/ProjectFilter";
+import { getCollection } from "astro:content";
+
+const allProjects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const projectCards = allProjects.map((p) => ({
+  slug: p.slug,
+  title: p.data.title,
+  description: p.data.description,
+  techStack: p.data.techStack,
+  tags: p.data.tags,
+  image: p.data.images[0],
+}));
+---
+
+<BaseLayout
+  title="Projects"
+  description="A collection of projects spanning infrastructure tooling, developer experience, and full-stack apps."
+>
+  <Breadcrumbs items={[{ label: "Projects" }]} />
+  <h1 class="text-3xl sm:text-4xl">Projects</h1>
+  <p class="mt-2 max-w-xl prose-muted">
+    {allProjects.length} projects, searchable by name, tech stack, or tag.
+    Full-text search across write-ups is also available from the command
+    palette (⌘K).
+  </p>
+
+  <div class="mt-8">
+    <ProjectFilter projects={projectCards} client:load />
+  </div>
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+
+// DEMO DATA — replace with real content. Update lastUpdated whenever this changes.
+const lastUpdated = "2026-07-10";
+---
+
+<BaseLayout title="Now" description="What I'm building, reading, learning, and working on right now.">
+  <Breadcrumbs items={[{ label: "Now" }]} />
+  <h1 class="text-3xl sm:text-4xl">Now</h1>
+  <p class="mt-1 text-sm prose-muted">
+    Last updated {new Date(lastUpdated).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+    — inspired by <a href="https://nownownow.com" target="_blank" rel="noopener noreferrer" class="text-[rgb(var(--color-accent))] hover:underline">the /now page movement</a>.
+  </p>
+
+  <div class="prose prose-neutral mt-8 max-w-2xl dark:prose-invert">
+    <h2>Building</h2>
+    <p>
+      Deep in a rewrite of ForgeCLI's plugin system to support remote
+      template registries, not just local ones.
+    </p>
+
+    <h2>Reading</h2>
+    <p>
+      <em>A Philosophy of Software Design</em> by John Ousterhout — about
+      halfway through, taking it slow.
+    </p>
+
+    <h2>Learning</h2>
+    <p>
+      Working through Rust ownership patterns properly this time, past the
+      "fight the borrow checker" phase.
+    </p>
+
+    <h2>Working on at Northwind</h2>
+    <p>
+      Rolling out a new internal service catalog that auto-generates
+      dependency graphs from deployment manifests.
+    </p>
+  </div>
+</BaseLayout>

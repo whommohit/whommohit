@@ -1,0 +1,24 @@
+---
+const stack = [
+  "TypeScript",
+  "Go",
+  "React",
+  "Astro",
+  "PostgreSQL",
+  "Kubernetes",
+  "Terraform",
+  "Python",
+];
+---
+
+<section class="border-y border-[rgb(var(--color-border))] py-8" aria-label="Core tech stack">
+  <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+    {
+      stack.map((tech) => (
+        <span class="text-sm font-medium prose-muted transition-colors hover:text-[rgb(var(--color-accent))]">
+          {tech}
+        </span>
+      ))
+    }
+  </div>
+</section>

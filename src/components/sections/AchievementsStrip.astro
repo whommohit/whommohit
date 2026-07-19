@@ -1,0 +1,25 @@
+---
+import { getCollection } from "astro:content";
+import { Trophy } from "lucide-react";
+
+const achievements = (await getCollection("achievements"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+
+<section class="py-10" aria-labelledby="achievements-heading">
+  <h2 id="achievements-heading" class="text-2xl sm:text-3xl">Latest achievements</h2>
+  <ul class="mt-6 space-y-3">
+    {
+      achievements.map((a) => (
+        <li class="flex items-start gap-3 card">
+          <Trophy size={18} className="mt-0.5 shrink-0 text-[rgb(var(--color-accent))]" />
+          <div>
+            <p class="font-medium">{a.data.title}</p>
+            <p class="text-sm prose-muted">{a.data.description}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

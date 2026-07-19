@@ -1,0 +1,35 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import { getCollection } from "astro:content";
+
+const notes = (await getCollection("notes")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="Notes" description="A public running notebook of short-form thoughts.">
+  <Breadcrumbs items={[{ label: "Notes" }]} />
+  <h1 class="text-3xl sm:text-4xl">Notes</h1>
+  <p class="mt-2 max-w-xl prose-muted">Short, unpolished, reverse-chronological. Less formal than the blog.</p>
+
+  <div class="mt-10 space-y-8">
+    {
+      notes.map(async (note) => {
+        const { Content } = await note.render();
+        return (
+          <article class="border-b border-[rgb(var(--color-border))] pb-8 last:border-none">
+            <p class="text-xs prose-muted">{note.data.date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</p>
+            <h2 class="mt-1 font-semibold">{note.data.title}</h2>
+            <div class="prose prose-neutral prose-sm mt-2 max-w-none dark:prose-invert">
+              <Content />
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              {note.data.tags.map((t) => <span class="rounded-full bg-[rgb(var(--color-border))]/40 px-2.5 py-0.5 text-xs">#{t}</span>)}
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</BaseLayout>

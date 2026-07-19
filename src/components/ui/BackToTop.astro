@@ -1,0 +1,27 @@
+<button
+  type="button"
+  id="back-to-top"
+  aria-label="Back to top"
+  class="fixed bottom-6 right-6 z-30 hidden h-10 w-10 items-center justify-center rounded-full border border-[rgb(var(--color-border))] bg-[rgb(var(--color-bg-elevated))] shadow-md transition-opacity hover:opacity-90"
+>
+  ↑
+</button>
+
+<script>
+  const btn = document.getElementById("back-to-top");
+  const toggle = () => {
+    if (!btn) return;
+    if (window.scrollY > 480) {
+      btn.classList.remove("hidden");
+      btn.classList.add("flex");
+    } else {
+      btn.classList.add("hidden");
+      btn.classList.remove("flex");
+    }
+  };
+  window.addEventListener("scroll", toggle, { passive: true });
+  btn?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  toggle();
+</script>

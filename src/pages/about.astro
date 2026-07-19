@@ -1,0 +1,79 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import Timeline, { type TimelineEntry } from "@components/sections/Timeline.astro";
+import { getCollection } from "astro:content";
+import { siteConfig } from "@data/site.config";
+
+const experience = await getCollection("experience");
+const education = await getCollection("education");
+
+const entries: TimelineEntry[] = [
+  ...experience.map((e) => ({
+    date: `${e.data.startDate.getFullYear()}–${e.data.current ? "Present" : e.data.endDate?.getFullYear()}`,
+    title: `${e.data.role} · ${e.data.company}`,
+    subtitle: e.data.location,
+    description: e.data.description,
+    kind: "experience" as const,
+  })),
+  ...education.map((e) => ({
+    date: `${e.data.startDate.getFullYear()}–${e.data.endDate?.getFullYear() ?? "Present"}`,
+    title: `${e.data.credential} · ${e.data.institution}`,
+    subtitle: e.data.field,
+    description: e.data.description,
+    kind: "education" as const,
+  })),
+].sort((a, b) => b.date.localeCompare(a.date));
+
+const interests = [
+  "Mentoring early-career engineers",
+  "Systems-design reading list",
+  "Weekend trail running",
+  "Home-lab Kubernetes tinkering",
+  "Analog photography",
+];
+---
+
+<BaseLayout title="About" description={`Learn more about ${siteConfig.name} — background, values, and interests.`}>
+  <Breadcrumbs items={[{ label: "About" }]} />
+
+  <h1 class="text-3xl sm:text-4xl">About me</h1>
+
+  <div class="prose prose-neutral mt-6 max-w-2xl dark:prose-invert">
+    {siteConfig.longBio.split("\n\n").map((para) => <p>{para}</p>)}
+  </div>
+
+  <section class="mt-14">
+    <h2 class="text-2xl">Timeline</h2>
+    <p class="mt-2 text-sm prose-muted">
+      A merged view of education and experience. See the <a href="/timeline" class="text-[rgb(var(--color-accent))] hover:underline">full timeline</a> for projects and achievements too.
+    </p>
+    <div class="mt-6">
+      <Timeline entries={entries} />
+    </div>
+  </section>
+
+  <section class="mt-14 grid gap-6 sm:grid-cols-2">
+    <div class="card">
+      <h2 class="text-lg font-semibold">Experience</h2>
+      <p class="mt-1 text-sm prose-muted">{experience.length} roles across full-time, freelance, and open source.</p>
+      <a href="/experience" class="mt-3 inline-block text-sm font-medium text-[rgb(var(--color-accent))] hover:underline">
+        View full experience →
+      </a>
+    </div>
+    <div class="card">
+      <h2 class="text-lg font-semibold">Education</h2>
+      <p class="mt-1 text-sm prose-muted">{education.length} entries — degree, certifications, and courses.</p>
+      <a href="/education" class="mt-3 inline-block text-sm font-medium text-[rgb(var(--color-accent))] hover:underline">
+        View full education →
+      </a>
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-2xl">Interests & hobbies</h2>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {interests.map((i) => <li class="rounded-full bg-[rgb(var(--color-border))]/40 px-3 py-1.5 text-sm">{i}</li>)}
+    </ul>
+  </section>
+</BaseLayout>

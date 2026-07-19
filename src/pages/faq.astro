@@ -1,0 +1,55 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+
+// DEMO DATA — replace with real content
+const faqCategories = [
+  {
+    category: "Working together",
+    items: [
+      { q: "Are you available for freelance work?", a: "Selectively — I take on one or two short engagements per quarter alongside my full-time role. Best to reach out via the contact form with rough scope and timeline." },
+      { q: "Do you do full-time interviews?", a: "I'm not actively looking, but I'm always happy to have a conversation if something is genuinely interesting." },
+    ],
+  },
+  {
+    category: "This site",
+    items: [
+      { q: "What's this site built with?", a: "Astro, Tailwind CSS, and React for the interactive bits, hosted on Cloudflare Pages. Details are on the /uses page." },
+      { q: "Is the source code public?", a: "Yes — the repository is linked in the footer." },
+    ],
+  },
+  {
+    category: "Mentoring",
+    items: [
+      { q: "How do I request mentoring?", a: "Use the contact form and mention what you're looking for — code review, career advice, or mock interviews all work." },
+      { q: "Is mentoring paid?", a: "No, mentoring sessions are unpaid and offered as availability allows." },
+    ],
+  },
+];
+---
+
+<BaseLayout title="FAQ" description="Frequently asked questions.">
+  <Breadcrumbs items={[{ label: "FAQ" }]} />
+  <h1 class="text-3xl sm:text-4xl">FAQ</h1>
+
+  <div class="mt-10 space-y-10">
+    {
+      faqCategories.map((cat) => (
+        <section>
+          <h2 class="text-xl font-semibold">{cat.category}</h2>
+          <div class="mt-4 space-y-3">
+            {cat.items.map((item) => (
+              <details class="card group [&_summary::-webkit-details-marker]:hidden">
+                <summary class="flex cursor-pointer list-none items-center justify-between font-medium">
+                  {item.q}
+                  <span class="ml-4 shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-3 text-sm prose-muted">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

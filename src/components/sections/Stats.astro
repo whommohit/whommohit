@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import { getGithubStats } from "@lib/github";
+import { siteConfig } from "@data/site.config";
+
+const blogPosts = await getCollection("blog", ({ data }) => !data.draft);
+const projects = await getCollection("projects");
+const github = await getGithubStats();
+
+const stats = [
+  { label: "Years experience", value: `${siteConfig.yearsExperience}+` },
+  { label: "Projects shipped", value: `${projects.length}` },
+  { label: "Blog posts", value: `${blogPosts.length}` },
+  { label: "GitHub stars", value: `${github.totalStars.toLocaleString()}` },
+];
+---
+
+<section class="grid grid-cols-2 gap-4 py-8 sm:grid-cols-4" aria-label="Quick stats">
+  {
+    stats.map((stat) => (
+      <div class="card text-center">
+        <p class="font-display text-3xl font-semibold text-[rgb(var(--color-accent))]">
+          {stat.value}
+        </p>
+        <p class="mt-1 text-xs prose-muted">{stat.label}</p>
+      </div>
+    ))
+  }
+</section>

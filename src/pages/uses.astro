@@ -1,0 +1,56 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/layout/Breadcrumbs.astro";
+import { Laptop, Keyboard, Smartphone, Monitor, Code, Terminal, Palette, Bot } from "lucide-react";
+
+// DEMO DATA — replace with real content
+const hardware = [
+  { icon: Laptop, name: "MacBook Pro 14\" (M3 Pro)", note: "Daily driver" },
+  { icon: Monitor, name: "LG 27\" 4K monitor", note: "External display" },
+  { icon: Keyboard, name: "Keychron Q1", note: "Mechanical keyboard, brown switches" },
+  { icon: Smartphone, name: "iPhone 15", note: "Personal phone" },
+];
+
+const software = [
+  { icon: Code, name: "VS Code", note: "Primary editor" },
+  { icon: Terminal, name: "Warp", note: "Terminal" },
+  { icon: Palette, name: "Figma", note: "Design mockups" },
+  { icon: Bot, name: "Claude", note: "AI pair-programming & writing" },
+];
+---
+
+<BaseLayout title="Uses" description="Hardware and software I use day to day.">
+  <Breadcrumbs items={[{ label: "Uses" }]} />
+  <h1 class="text-3xl sm:text-4xl">Uses</h1>
+  <p class="mt-2 max-w-xl prose-muted">The hardware and software behind my day-to-day work.</p>
+
+  <section class="mt-10">
+    <h2 class="text-xl font-semibold">Hardware</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      {hardware.map((h) => (
+        <div class="card flex items-center gap-3">
+          <h.icon size={20} className="text-[rgb(var(--color-accent))]" />
+          <div>
+            <p class="font-medium">{h.name}</p>
+            <p class="text-xs prose-muted">{h.note}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="text-xl font-semibold">Software</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      {software.map((s) => (
+        <div class="card flex items-center gap-3">
+          <s.icon size={20} className="text-[rgb(var(--color-accent))]" />
+          <div>
+            <p class="font-medium">{s.name}</p>
+            <p class="text-xs prose-muted">{s.note}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
